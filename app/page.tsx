@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import Image, { StaticImageData } from 'next/image';
-import { Flex, Box, Text, Button} from '@chakra-ui/react';
+import { Flex, Box, Text, Button } from '@chakra-ui/react';
 
 import ForRentImage from '@/assets/images/rent-cover.webp'
 import ForSaleImage from '@/assets/images/house.jpg'
+
+import { baseUrl, fetchApi } from '@/utils/fetchApi';
+import Property from '@/components/Property';
 
 interface BannerProps {
   purpose: string;
@@ -16,15 +19,15 @@ interface BannerProps {
   imageUrl: StaticImageData;
 }
 
-export const Banner: React.FC<BannerProps> = ({ 
-  purpose, 
-  title1, 
-  title2, 
-  desc1, 
-  desc2, 
-  buttonText, 
-  linkName, 
-  imageUrl 
+export const Banner: React.FC<BannerProps> = ({
+  purpose,
+  title1,
+  title2,
+  desc1,
+  desc2,
+  buttonText,
+  linkName,
+  imageUrl
 }) => (
   <Flex flexWrap="wrap" justifyContent="center" alignItems="center" m="4">
     <Image src={imageUrl} width={500} height={300} alt="Property for sale" className="max-h-64" />
@@ -43,29 +46,39 @@ export const Banner: React.FC<BannerProps> = ({
   </Flex>
 );
 
-export default function Home() {
+export default async function Home({ propertiesForRent, propertiesForSale}) {
+
+  const propertyForSale = await fetchApi(`${baseUrl}/properties/list?locationExternalIDs=5002&purpose=for-sale&hitsPerPage=6`);
+  const propertyForRent = await fetchApi(`${baseUrl}/properties/list?locationExternalIDs=5002&purpose=for-rent&hitsPerPage=6`);
+ 
   return (
-    <div>
+    <Box>
       <Banner
-      purpose='RENT A HOME'
-      title1='Rental Homes for'
-      title2='Everyone'
-      desc1=' Explore from Apartments, builder floors, villas'
-      desc2='and more'
-      buttonText='Explore Renting'
-      linkName='/search?purpose=for-rent'
-      imageUrl={ForRentImage}
-    />
-    <Banner
-      purpose='BUY A HOME'
-      title1='Find, Buy & Own Your'
-      title2='Dream Home'
-      desc1=' Explore from Apartments, builder floors, villas'
-      desc2='and more'
-      buttonText='Explore Buying'
-      linkName='/search?purpose=for-sale'
-      imageUrl={ForSaleImage}
-    />
-    </div>
+        purpose='RENT A HOME'
+        title1='Rental Homes for'
+        title2='Everyone'
+        desc1=' Explore from Apartments, builder floors, villas'
+        desc2='and more'
+        buttonText='Explore Renting'
+        linkName='/search?purpose=for-rent'
+        imageUrl={ForRentImage}
+      />
+      <Flex flexWrap='wrap'>
+        {propertyForRent?.hits.map((property) => <Property property={property} key={property.id} />)}
+      </Flex>
+      <Banner
+        purpose='BUY A HOME'
+        title1='Find, Buy & Own Your'
+        title2='Dream Home'
+        desc1=' Explore from Apartments, builder floors, villas'
+        desc2='and more'
+        buttonText='Explore Buying'
+        linkName='/search?purpose=for-sale'
+        imageUrl={ForSaleImage}
+      />
+      <Flex flexWrap='wrap'>
+      {propertyForSale?.hits.map((property) => <Property property={property} key={property.id} />)}
+    </Flex>
+    </Box>
   );
 }
