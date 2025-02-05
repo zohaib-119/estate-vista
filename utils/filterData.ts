@@ -148,6 +148,8 @@ export const buildQueryString = (query: QueryParams) => {
       areaMax: query.areaMax,
       locationExternalIDs: query.locationExternalIDs,
       categoryExternalID: query.categoryExternalID,
+      hitsPerPage: query.hitsPerPage,
+      page: query.page,
     };
   
     // Remove undefined or null values
@@ -155,6 +157,7 @@ export const buildQueryString = (query: QueryParams) => {
       .filter(([_, value]) => value !== undefined && value !== null)
       .map(([key, value]) => `${key}=${encodeURIComponent(value as string)}`)
       .join("&");
-  
+    
+    console.log(filteredParams)
     return filteredParams;
   };

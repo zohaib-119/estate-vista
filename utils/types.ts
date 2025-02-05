@@ -22,6 +22,8 @@ export type QueryParams = {
     bathsMin?: string;
     sort?: string;
     locationExternalIDs?: string;
+    hitsPerPage: string,
+    page: string,
 };
 
 export type PropertyProps = {
@@ -48,4 +50,10 @@ export interface BannerProps {
     buttonText: string;
     linkName: string;
     imageUrl: StaticImageData;
+}
+
+export type PaginationProps = {
+    count: number,
+    pageSize: number,
+    defaultPage: number,
 }

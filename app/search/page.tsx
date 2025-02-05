@@ -1,22 +1,24 @@
 'use client'
 
-import { MdCancel } from "react-icons/md";
 import { useEffect, useState } from "react";
-import { Flex, Select, Box, Text, Input, Spinner, Icon, Button } from '@chakra-ui/react';
+import { Flex, Box, Text, Icon, } from '@chakra-ui/react';
 import { BsFilter } from "react-icons/bs";
-import { filterData } from "@/utils/filterData";
-import { baseUrl, fetchApi, fetchProperties } from "@/utils/fetchApi";
+import { fetchProperties } from "@/utils/fetchApi";
 import NoResultFound from "@/components/NoResultFound";
 import SearchFilters from '@/components/SearchFilters'
 import { useSearchParams } from 'next/navigation'
 import Property from "@/components/Property";
 import { PropertyProps, QueryParams } from "@/utils/types";
+import Pagination from "@/components/Pagination";
 
 export default function Search() {
 
   const [searchFilters, setSearchFilters] = useState<boolean>(false);
   const searchParams = useSearchParams();
-  const [properties, setProperties] = useState<PropertyProps['property'][]>([]);
+  const [properties, setProperties] = useState([]);
+  const [propertyCount, setPropertyCount] = useState(0);
+  const [propertiesPerPage, setPropertiesPerPage] = useState(0);
+  const [pageNumber, setPageNumber] = useState(1)
 
   // Get the query parameters from the URL
   const query: QueryParams = {
@@ -28,8 +30,10 @@ export default function Search() {
     bathsMin: searchParams.get('bathsMin') || undefined,
     sort: searchParams.get('sort') || undefined,
     areaMax: searchParams.get('areaMax') || undefined,
-    locationExternalIDs: searchParams.get('locationExternalIDs') || undefined,
+    locationExternalIDs: searchParams.get('locationExternalIDs') || '5002',
     categoryExternalID: searchParams.get('categoryExternalID') || undefined,
+    hitsPerPage: '9',
+    page: searchParams.get('page') || '1',
   };
 
 
@@ -37,14 +41,17 @@ export default function Search() {
     const fetchData = async () => {
       try {
         const data = await fetchProperties(query);
-        setProperties(data.hits);  // Assuming `hits` contains the array of properties
+        setProperties(data.hits);
+        setPropertyCount(parseInt(data.nbHits));
+        setPropertiesPerPage(parseInt(query.hitsPerPage));
+        setPageNumber(parseInt(query.page));
       } catch (error) {
         console.error('Error fetching properties:', error);
       }
     };
 
     fetchData();
-  }, [query]);  // Add `query` as a dependency so the effect runs when `query` changes
+  }, []);  // Add `query` as a dependency so the effect runs when `query` changes
 
 
   return (
@@ -65,11 +72,18 @@ export default function Search() {
         <Text>Search Property By Filters</Text>
         <Icon paddingLeft='2' w='7' as={BsFilter} />
       </Flex>
-      {searchFilters && <NoResultFound />}
+      {searchFilters && <SearchFilters />}
       <Text>Properties</Text>
       <Flex flexWrap='wrap'>
-        {properties.map((property: PropertyProps['property']) => <Property property={property} key={property.id} />)}
+        {properties && properties.map((property: PropertyProps['property']) => <Property property={property} key={property.id} />)}
       </Flex>
+      {properties && properties.length === 0 && <NoResultFound/> }
+      <Pagination
+        count={propertyCount}
+        pageSize={propertiesPerPage}
+        defaultPage={pageNumber}
+      />
     </Box>
+    
   );
 }
