@@ -3,21 +3,7 @@ import millify from "millify";
 import { FaBed, FaBath } from "react-icons/fa";
 import { BsGridFill } from "react-icons/bs";
 import { GoVerified } from "react-icons/go";
-
-// Define TypeScript types for property prop
-type PropertyProps = {
-    property: {
-        title: string;
-        coverPhoto?: { url: string; title?: string };
-        isVerified: boolean;
-        rooms: number;
-        baths: number;
-        area: number;
-        price: number;
-        rentFrequency?: string;
-        agency?: { logo?: { url: string } };
-    };
-};
+import { PropertyProps } from "@/utils/types";
 
 // Property Component with Type Safety
 export default function Property ({ property }: PropertyProps) {

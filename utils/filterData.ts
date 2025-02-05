@@ -1,13 +1,4 @@
-export type FilterItem = {
-    name: string;
-    value: string | undefined;
-};
-
-export type FilterCategory = {
-    items: FilterItem[];
-    placeholder: string;
-    queryName: string;
-};
+import { QueryParams, FilterCategory } from "./types";
 
 export const filterData: FilterCategory[] = [
     {
@@ -145,75 +136,25 @@ export const filterData: FilterCategory[] = [
     },
 ];
 
-export type FilterValues = {
-    purpose?: string;
-    rentFrequency?: string;
-    categoryExternalID?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    areaMax?: string;
-    roomsMin?: string;
-    bathsMin?: string;
-    sort?: string;
-    locationExternalIDs?: string;
-};
-
-export const getFilterValues = (filterValues: FilterValues): FilterItem[] => {
-    const {
-        purpose,
-        rentFrequency,
-        categoryExternalID,
-        minPrice,
-        maxPrice,
-        areaMax,
-        roomsMin,
-        bathsMin,
-        sort,
-        locationExternalIDs,
-    } = filterValues;
-
-    const values = [
-        {
-            name: 'purpose',
-            value: purpose,
-        },
-        {
-            name: 'rentFrequency',
-            value: rentFrequency,
-        },
-        {
-            name: 'minPrice',
-            value: minPrice,
-        },
-        {
-            name: 'maxPrice',
-            value: maxPrice,
-        },
-        {
-            name: 'areaMax',
-            value: areaMax,
-        },
-        {
-            name: 'roomsMin',
-            value: roomsMin,
-        },
-        {
-            name: 'bathsMin',
-            value: bathsMin,
-        },
-        {
-            name: 'sort',
-            value: sort,
-        },
-        {
-            name: 'locationExternalIDs',
-            value: locationExternalIDs,
-        },
-        {
-            name: 'categoryExternalID',
-            value: categoryExternalID,
-        },
-    ];
-
-    return values;
-};
+export const buildQueryString = (query: QueryParams) => {
+    const params = {
+      purpose: query.purpose,
+      rentFrequency: query.rentFrequency,
+      minPrice: query.minPrice,
+      maxPrice: query.maxPrice,
+      roomsMin: query.roomsMin,
+      bathsMin: query.bathsMin,
+      sort: query.sort,
+      areaMax: query.areaMax,
+      locationExternalIDs: query.locationExternalIDs,
+      categoryExternalID: query.categoryExternalID,
+    };
+  
+    // Remove undefined or null values
+    const filteredParams = Object.entries(params)
+      .filter(([_, value]) => value !== undefined && value !== null)
+      .map(([key, value]) => `${key}=${encodeURIComponent(value as string)}`)
+      .join("&");
+  
+    return filteredParams;
+  };

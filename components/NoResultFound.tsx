@@ -1,7 +1,7 @@
 import { EmptyState, List, VStack } from "@chakra-ui/react";
 import { HiColorSwatch } from "react-icons/hi";
 
-export default function Demo() {
+export default function NoResultFound() {
   return (
     <EmptyState.Root>
       <EmptyState.Content>

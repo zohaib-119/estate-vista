@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { Flex, Box, Text, Button } from '@chakra-ui/react';
 
 import ForRentImage from '@/assets/images/rent-cover.webp'
@@ -7,19 +7,9 @@ import ForSaleImage from '@/assets/images/house.jpg'
 
 import { baseUrl, fetchApi } from '@/utils/fetchApi';
 import Property from '@/components/Property';
+import { BannerProps, PropertyProps } from '@/utils/types';
 
-interface BannerProps {
-  purpose: string;
-  title1: string;
-  title2: string;
-  desc1: string;
-  desc2: string;
-  buttonText: string;
-  linkName: string;
-  imageUrl: StaticImageData;
-}
-
-export const Banner: React.FC<BannerProps> = ({
+const Banner: React.FC<BannerProps> = ({
   purpose,
   title1,
   title2,
@@ -46,11 +36,11 @@ export const Banner: React.FC<BannerProps> = ({
   </Flex>
 );
 
-export default async function Home({ propertiesForRent, propertiesForSale}) {
+export default async function Home() {
 
   const propertyForSale = await fetchApi(`${baseUrl}/properties/list?locationExternalIDs=5002&purpose=for-sale&hitsPerPage=6`);
   const propertyForRent = await fetchApi(`${baseUrl}/properties/list?locationExternalIDs=5002&purpose=for-rent&hitsPerPage=6`);
- 
+
   return (
     <Box>
       <Banner
@@ -64,7 +54,7 @@ export default async function Home({ propertiesForRent, propertiesForSale}) {
         imageUrl={ForRentImage}
       />
       <Flex flexWrap='wrap'>
-        {propertyForRent?.hits.map((property) => <Property property={property} key={property.id} />)}
+        {propertyForRent?.hits.map((property: PropertyProps["property"]) => <Property property={property} key={property.id} />)}
       </Flex>
       <Banner
         purpose='BUY A HOME'
@@ -77,8 +67,8 @@ export default async function Home({ propertiesForRent, propertiesForSale}) {
         imageUrl={ForSaleImage}
       />
       <Flex flexWrap='wrap'>
-      {propertyForSale?.hits.map((property) => <Property property={property} key={property.id} />)}
-    </Flex>
+        {propertyForSale?.hits.map((property: PropertyProps["property"]) => <Property property={property} key={property.id} />)}
+      </Flex>
     </Box>
   );
 }

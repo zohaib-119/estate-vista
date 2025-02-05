@@ -14,7 +14,7 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    <Box as="header" bg="gray.100" color="blue.600" px={6} py={4}>
+    <Box as="header" bg="white" borderBottomWidth={1} borderColor='gray.100' color="blue.600" px={6} py={4}>
       <Flex align="center">
         <Link href="/" passHref>
           <Heading fontSize="3xl" fontWeight='bold' letterSpacing="tight">
