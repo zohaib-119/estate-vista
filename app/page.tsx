@@ -53,7 +53,7 @@ export default async function Home() {
         linkName='/search?purpose=for-rent'
         imageUrl={ForRentImage}
       />
-      <Flex flexWrap='wrap'>
+      <Flex flexWrap='wrap' justify='center' gap={5}  padding={5}>
         {propertyForRent?.hits.map((property: PropertyProps["property"]) => <Property property={property} key={property.id} />)}
       </Flex>
       <Banner
@@ -66,7 +66,7 @@ export default async function Home() {
         linkName='/search?purpose=for-sale'
         imageUrl={ForSaleImage}
       />
-      <Flex flexWrap='wrap'>
+      <Flex flexWrap='wrap' justify='center' gap={5}  padding={5}>
         {propertyForSale?.hits.map((property: PropertyProps["property"]) => <Property property={property} key={property.id} />)}
       </Flex>
     </Box>

@@ -1,7 +1,7 @@
 import { StaticImageData } from 'next/image'
 
 export type FilterItem = {
-    name: string;
+    label: string;
     value: string | undefined;
 };
 
@@ -38,6 +38,7 @@ export type PropertyProps = {
         price: number;
         rentFrequency?: string;
         agency?: { logo?: { url: string } };
+        externalID: string;
     };
 };
 
@@ -57,3 +58,5 @@ export type PaginationProps = {
     pageSize: number,
     defaultPage: number,
 }
+
+export type FilterOptions = Record<string, string>;

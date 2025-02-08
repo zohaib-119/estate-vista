@@ -3,5 +3,5 @@
 @tailwind utilities;
 
 *:focus {
-    outline: none; /* Also remove outline when focused */
+    outline-color: rgba(80, 80, 255, 0.989);
 }
